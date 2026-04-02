@@ -16,6 +16,32 @@ Agent output quality is constrained by:
 3. Recovery quality
 4. Context budget quality
 
+## Model Selection
+
+Choose the right model tier before building or optimizing a harness:
+
+| Tier | Model | Use For |
+|------|-------|---------|
+| Light | Haiku 4.5 | Worker agents, deterministic checks, mechanical transforms |
+| Standard | Sonnet 4.6 | Orchestration, code generation, harness configuration |
+| Deep | Opus 4.5 | Architectural decisions, ambiguous requirements |
+
+Route with `/model-route` when unsure. Default to Sonnet for harness work.
+
+## Skill Utilization
+
+Load complementary skills at the right phase:
+
+| Phase | Skill to Load |
+|-------|--------------|
+| Baseline measurement | `eval-harness` |
+| Loop design | `continuous-agent-loop` |
+| Orchestration | `dmux-workflows` |
+| Security validation | `security-review` |
+| Score reporting | run `/harness-audit` |
+
+Load skills lazily — only when entering the relevant phase.
+
 ## Action Space Design
 
 1. Use stable, explicit tool names.
@@ -51,6 +77,15 @@ For every error path, include:
 3. Prefer references to files over inlining long documents.
 4. Compact at phase boundaries, not arbitrary token thresholds.
 
+## Complexity Budget
+
+Before adding a new abstraction, ask:
+- Does it replace something or does it add a new layer?
+- Will it be reused at least three times?
+- Is there a simpler solution that covers 80% of the need?
+
+Flatten rather than layer when in doubt.
+
 ## Architecture Pattern Guidance
 
 - ReAct: best for exploratory tasks with uncertain path.
@@ -71,3 +106,5 @@ Track:
 - Opaque tool output with no recovery hints.
 - Error-only output without next steps.
 - Context overloading with irrelevant references.
+- Loading all skills at session start instead of on demand.
+- Using Opus for tasks Haiku handles correctly.
